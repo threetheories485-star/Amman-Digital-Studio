@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 sessionStorage.setItem('studioAdminAuth', 'verified');
                 
                 // Redirect physically to Admin page
-                window.location.href = 'Admin.html';
+                window.location.href = 'admin.html';
             } else {
                 if(adminErrorText) adminErrorText.innerText = 'Incorrect password. Access denied.';
             }
