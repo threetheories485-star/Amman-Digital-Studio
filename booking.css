@@ -1,0 +1,399 @@
+/* =========================================
+   Booking Main Container
+========================================= */
+.booking-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 130px; /* Safely clears the fixed glassmorphism header */
+    padding-bottom: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* =========================================
+   Modern Form Layout
+========================================= */
+.form-wrapper {
+    background: var(--white);
+    width: 100%;
+    max-width: 850px;
+    padding: 50px;
+    border-radius: 24px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+    animation: slideUp 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    margin: 0 20px;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.form-header .title {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    color: var(--text-main);
+    margin-bottom: 5px;
+}
+
+.form-header .subtitle {
+    font-family: var(--font-hand);
+    font-size: 1.8rem;
+    color: var(--text-muted);
+    transform: rotate(-2deg);
+    display: inline-block;
+}
+
+/* Input Grid Architecture */
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+    margin-bottom: 40px;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input, select, textarea {
+    padding: 16px;
+    border: 1.5px solid #eaeaea;
+    border-radius: 12px;
+    background: #fafafa;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    color: var(--text-main);
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--text-main);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(11, 25, 44, 0.05);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Submit Button & Loader */
+.submit-btn {
+    width: 100%;
+    padding: 20px;
+    background: var(--accent-dark);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.submit-btn:hover {
+    background: #222;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.submit-btn:disabled {
+    background: #777;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================================
+   Realistic Ticket UI Card (Success Screen)
+========================================= */
+.ticket-wrapper {
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    margin: 0 20px;
+}
+
+.ticket-card {
+    display: flex;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+    position: relative;
+    text-align: left;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+/* Left Side: Ticket Content */
+.ticket-content {
+    flex: 2.5;
+    padding: 40px;
+}
+
+.ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #f5f5f5;
+    padding-bottom: 20px;
+}
+
+.ticket-logo {
+    height: 35px;
+    object-fit: contain;
+}
+
+.ticket-status {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ticket-title {
+    font-family: var(--font-serif);
+    font-size: 2.6rem;
+    color: var(--text-main);
+    margin-bottom: 5px;
+}
+
+.ticket-message {
+    font-family: var(--font-hand);
+    font-size: 1.6rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+/* Ticket Grid Data */
+.ticket-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.detail-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.full-width-block {
+    grid-column: 1 / -1;
+}
+
+.detail-block span {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+.detail-block strong {
+    font-size: 1.2rem;
+    color: var(--text-main);
+}
+
+.highlight-id {
+    font-family: monospace;
+    font-size: 1.4rem !important;
+    background: #f0f0f0;
+    padding: 5px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    letter-spacing: 2px;
+}
+
+/* Right Side: Perforated Stub */
+.ticket-stub {
+    flex: 1;
+    background: #fafafa;
+    border-left: 4px dashed #ddd; /* The perforation line */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+}
+
+/* CSS Punch Holes for extreme realism */
+.ticket-stub::before, 
+.ticket-stub::after {
+    content: '';
+    position: absolute;
+    left: -18px; /* Centers the hole over the border */
+    width: 32px;
+    height: 32px;
+    background-color: var(--bg-cream); /* Matches the background */
+    border-radius: 50%;
+    box-shadow: inset 0 3px 5px rgba(0,0,0,0.05);
+}
+
+.ticket-stub::before { top: -16px; }
+.ticket-stub::after { bottom: -16px; box-shadow: inset 0 -3px 5px rgba(0,0,0,0.05); }
+
+/* Decorative Barcode */
+.barcode {
+    display: flex;
+    height: 70px;
+    transform: rotate(90deg);
+    margin-bottom: 30px;
+    opacity: 0.8;
+}
+
+.bar { background: var(--text-main); margin: 0 2px; }
+.bar.thin { width: 2px; }
+.bar.medium { width: 4px; }
+.bar.thick { width: 8px; }
+
+.stub-text {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 6px;
+    color: #ccc;
+    transform: rotate(90deg);
+    margin-top: 80px;
+}
+
+.home-btn {
+    display: inline-block;
+    padding: 16px 45px;
+    border: 2px solid var(--text-main);
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.home-btn:hover {
+    background: var(--text-main);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* =========================================
+   Animations
+========================================= */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.85) translateY(30px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* =========================================
+   Responsive Mobile Adjustments (Crash Prevention)
+========================================= */
+@media (max-width: 768px) {
+    .booking-container {
+        padding-top: 100px;
+        padding-bottom: 40px;
+    }
+    
+    .form-wrapper {
+        padding: 35px 25px;
+    }
+    
+    .form-header .title {
+        font-size: 2.2rem;
+    }
+    
+    .input-grid {
+        grid-template-columns: 1fr; /* Stack inputs vertically */
+        gap: 20px;
+    }
+    
+    /* Reposition Ticket Card for Mobile */
+    .ticket-card {
+        flex-direction: column;
+    }
+    
+    .ticket-content {
+        padding: 30px 20px;
+    }
+    
+    .ticket-title {
+        font-size: 2.2rem;
+    }
+    
+    /* Rotate the Stub for Mobile */
+    .ticket-stub {
+        border-left: none;
+        border-top: 4px dashed #ddd; /* Move perforation line to top */
+        flex-direction: row;
+        padding: 35px;
+        border-top-right-radius: 0;
+        border-bottom-left-radius: 16px;
+    }
+
+    /* Move Punch Holes for Vertical Stack */
+    .ticket-stub::before, 
+    .ticket-stub::after {
+        left: auto;
+        top: -18px; /* Center over the new top border */
+    }
+    
+    .ticket-stub::before { left: -16px; }
+    .ticket-stub::after { right: -16px; }
+    
+    .barcode {
+        transform: rotate(0);
+        margin-bottom: 0;
+        margin-right: 20px;
+        height: 45px;
+    }
+    
+    .stub-text {
+        transform: rotate(0);
+        margin-top: 0;
+    }
+    
+    .ticket-details-grid {
+        grid-template-columns: 1fr; /* Stack ticket details */
+        gap: 20px;
+    }
+}

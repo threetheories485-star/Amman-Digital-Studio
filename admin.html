@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Master Dashboard | Amman Digital Studio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:wght@300;400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Admin.css">
+</head>
+<body>
+
+    <header class="main-header" id="header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="https://ibb.co/chmc3QDN">
+                    <img src="https://i.ibb.co/F4Pb3zgB/Picsart-26-05-22-11-34-54-648.png" alt="Picsart-26-05-22-11-34-54-648" border="0" class="brand-logo">
+                </a>
+            </div>
+
+            <ul class="nav-links desktop-menu">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#services">Services & Prices</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><button id="openAdminBtn" class="nav-admin-btn">Admin</button></li>
+            </ul>
+
+            <div class="hamburger-menu" id="mobileMenuBtn" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+
+        <div class="mobile-nav-overlay" id="mobileNav">
+            <ul class="mobile-nav-links">
+                <li><a href="index.html#home" class="mobile-link">Home</a></li>
+                <li><a href="index.html#services" class="mobile-link">Services & Prices</a></li>
+                <li><a href="booking.html" class="mobile-link">Booking</a></li>
+                <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
+                <li><button id="openAdminMobileBtn" class="mobile-link mobile-admin-btn">Admin Access</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <div id="authCheckScreen" class="auth-screen">
+        <div class="spinner"></div>
+        <p>Verifying secure connection to Firestore...</p>
+    </div>
+
+    <main class="dashboard-container" id="secureWorkspace" style="display: none;">
+        
+        <div class="dashboard-header-bar">
+            <div class="welcome-text">
+                <h1 class="title">Live Database</h1>
+                <p class="subtitle">Fetching live events directly from Firebase.</p>
+            </div>
+            <button id="logoutBtn" class="action-btn logout-btn">Secure Logout</button>
+        </div>
+
+        <section class="stats-section">
+            <div class="stat-card highlight">
+                <h3 id="statTotalBookings">--</h3>
+                <p>Total Bookings</p>
+            </div>
+        </section>
+
+        <section class="data-section">
+            <div class="data-header-row">
+                <h2 class="section-heading">All Client Bookings</h2>
+                <div class="live-indicator">
+                    <span class="pulse-dot"></span> Live Sync Active
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Event Date</th>
+                            <th>Client Name</th>
+                            <th>Category</th>
+                            <th>Phone Number</th>
+                            <th>Email</th>
+                            <th>Location / Venue</th>
+                            <th>Additional Details</th>
+                            <th>Action</th> </tr>
+                    </thead>
+                    <tbody id="adminTableBody">
+                        <tr>
+                            <td colspan="9" class="loading-td">Loading data from Firebase...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="adminAuthModal" class="modal-backdrop">
+        <div class="modal-window">
+            <button class="close-modal" id="closeModalBtn" aria-label="Close Modal">×</button>
+            <div class="admin-state-box">
+                <img src="https://i.ibb.co/F4Pb3zgB/Picsart-26-05-22-11-34-54-648.png" alt="Logo" class="modal-logo">
+                <h2 class="admin-title">Admin Access</h2>
+                <p class="admin-subtitle">Enter master password to securely access the Firebase dashboard.</p>
+                <div class="password-input-group">
+                    <input type="password" id="masterPassword" placeholder="Enter password...">
+                </div>
+                <p id="adminError" class="error-text"></p>
+                <button id="adminSubmitBtn" class="admin-submit">Secure Login</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="Admin.js"></script>
+</body>
+</html>

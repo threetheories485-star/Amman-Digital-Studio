@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Book Your Session | Amman Digital Studio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:wght@300;400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+
+    <header class="main-header" id="header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="https://ibb.co/chmc3QDN">
+                    <img src="https://i.ibb.co/F4Pb3zgB/Picsart-26-05-22-11-34-54-648.png" alt="Picsart-26-05-22-11-34-54-648" border="0" class="brand-logo">
+                </a>
+            </div>
+
+            <ul class="nav-links desktop-menu">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#services">Services & Prices</a></li>
+                <li><a href="booking.html" class="nav-booking-btn">Booking</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><button id="openAdminBtn" class="nav-admin-btn">Admin</button></li>
+            </ul>
+
+            <div class="hamburger-menu" id="mobileMenuBtn" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+
+        <div class="mobile-nav-overlay" id="mobileNav">
+            <ul class="mobile-nav-links">
+                <li><a href="index.html#home" class="mobile-link">Home</a></li>
+                <li><a href="index.html#services" class="mobile-link">Services & Prices</a></li>
+                <li><a href="booking.html" class="mobile-link">Booking</a></li>
+                <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
+                <li><button id="openAdminMobileBtn" class="mobile-link mobile-admin-btn">Admin Access</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="booking-container">
+        
+        <div class="form-wrapper" id="bookingFormWrapper">
+            <div class="form-header">
+                <h1 class="title">Reserve Your Date</h1>
+                <p class="subtitle">Let’s capture your beautiful moments.</p>
+            </div>
+
+            <form id="reservationForm" class="modern-form">
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" required placeholder="e.g., Karthik & Priya">
+                    </div>
+                    <div class="input-group">
+                        <label for="phoneNumber">Phone Number *</label>
+                        <input type="tel" id="phoneNumber" required pattern="[0-9]{10}" placeholder="10-digit mobile number" maxlength="10">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="eventCategory">Event Category *</label>
+                        <select id="eventCategory" required>
+                            <option value="" disabled selected>Select an event type</option>
+                            <option value="Wedding">Wedding</option>
+                            <option value="Birthday">Birthday</option>
+                            <option value="Marriage">Marriage</option>
+                            <option value="Cultural Event">Cultural Event</option>
+                            <option value="Outdoor Shoot">Outdoor Shoot</option>
+                            <option value="Video Shoot">Video Shoot</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="eventDate">Event Date *</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="location">Location / Venue *</label>
+                        <input type="text" id="location" required placeholder="e.g., Chennai, TN">
+                    </div>
+                </div>
+
+                <div class="input-group full-width">
+                    <label for="additionalDetails">Additional Details</label>
+                    <textarea id="additionalDetails" rows="3" placeholder="Tell us about specific traditions, timings, or themes..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span id="btnText">Confirm Booking</span>
+                    <span id="btnLoader" style="display: none;">Processing...</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="ticket-wrapper" id="ticketSuccessWrapper" style="display: none;">
+            <div class="ticket-card">
+                
+                <div class="ticket-content">
+                    <div class="ticket-header">
+                        <img src="https://i.ibb.co/F4Pb3zgB/Picsart-26-05-22-11-34-54-648.png" alt="Logo" class="ticket-logo">
+                        <span class="ticket-status">Confirmed</span>
+                    </div>
+                    
+                    <h2 class="ticket-title">Thanks For Choosing Us</h2>
+                    <p class="ticket-message">We Will Soon Contact You</p>
+                    
+                    <div class="ticket-details-grid">
+                        <div class="detail-block full-width-block">
+                            <span>Booking ID</span>
+                            <strong id="ticketBookingId" class="highlight-id">--</strong>
+                        </div>
+                        <div class="detail-block">
+                            <span>Category</span>
+                            <strong id="ticketCategory">--</strong>
+                        </div>
+                        <div class="detail-block">
+                            <span>Date</span>
+                            <strong id="ticketDate">--</strong>
+                        </div>
+                        <div class="detail-block full-width-block">
+                            <span>Location</span>
+                            <strong id="ticketLocation">--</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ticket-stub">
+                    <div class="barcode">
+                        <div class="bar thin"></div><div class="bar thick"></div><div class="bar thin"></div>
+                        <div class="bar medium"></div><div class="bar thin"></div><div class="bar thick"></div>
+                        <div class="bar medium"></div><div class="bar thin"></div><div class="bar thick"></div>
+                        <div class="bar thin"></div>
+                    </div>
+                    <span class="stub-text">ADMIT</span>
+                </div>
+            </div>
+            
+            <a href="index.html" class="home-btn">Return to Home</a>
+        </div>
+
+    </main>
+
+    <div id="adminAuthModal" class="modal-backdrop">
+        <div class="modal-window">
+            <button class="close-modal" id="closeModalBtn" aria-label="Close Modal">×</button>
+            
+            <div class="admin-state-box">
+                <img src="https://i.ibb.co/F4Pb3zgB/Picsart-26-05-22-11-34-54-648.png" alt="Logo" class="modal-logo">
+                <h2 class="admin-title">Admin Access</h2>
+                <p class="admin-subtitle">Enter master password to securely access the Firebase dashboard.</p>
+                <div class="password-input-group">
+                    <input type="password" id="masterPassword" placeholder="Enter password...">
+                </div>
+                <p id="adminError" class="error-text"></p>
+                <button id="adminSubmitBtn" class="admin-submit">Secure Login</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="booking.js"></script>
+</body>
+</html>

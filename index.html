@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Amman Digital Studio | Preserving Every Moment</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:wght@300;400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header" id="header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="https://i.ibb.co/F4Pb3zgB/Picsart-26-05-22-11-34-54-648.png" alt="Amman Digital Studio Logo" class="brand-logo" border="0">
+                </a>
+            </div>
+
+            <ul class="nav-links desktop-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services & Prices</a></li>
+                <li><a href="booking.html" class="nav-booking-btn">Booking</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><button id="openAdminBtn" class="nav-admin-btn">Admin</button></li>
+            </ul>
+
+            <div class="hamburger-menu" id="mobileMenuBtn" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+
+        <div class="mobile-nav-overlay" id="mobileNav">
+            <ul class="mobile-nav-links">
+                <li><a href="#home" class="mobile-link">Home</a></li>
+                <li><a href="#services" class="mobile-link">Services & Prices</a></li>
+                <li><a href="booking.html" class="mobile-link">Booking</a></li>
+                <li><a href="#contact" class="mobile-link">Contact</a></li>
+                <li><button id="openAdminMobileBtn" class="mobile-link mobile-admin-btn">Admin Access</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <main id="home" class="hero-section">
+        <div class="hero-container">
+            
+            <div class="center-logo-wrapper" id="heroCenterLogo">
+                <a href="https://ibb.co/chmc3QDN">
+                    <img src="https://i.ibb.co/F4Pb3zgB/Picsart-26-05-22-11-34-54-648.png" alt="Picsart-26-05-22-11-34-54-648" border="0">
+                </a>
+            </div>
+
+            <div class="hero-typography">
+                <span class="handwritten-tag">Capturing your traditions,</span>
+                
+                <h1 class="main-title">Preserving<br><span class="indent-text">Every Moment.</span></h1>
+                
+                <div class="hero-bottom-text">
+                    <p class="regional-quote">சந்தோஷமான தருணங்கள்,<br>என்றும் உங்கள் நினைவில்.</p>
+                    <p class="english-desc">
+                        Beyond simple photography, we produce the very essence of your moments. 
+                        From traditional weddings to birthdays—we build it all together.
+                    </p>
+                </div>
+            </div>
+
+            <div class="collage-grid">
+                <div class="polaroid img-left">
+                    <img src="https://i.ibb.co/sJ2jFWpS/file-00000000a00c722fbcb6539cd9d66435.png" alt="Wedding & Marriage">
+                </div>
+                <div class="polaroid img-center">
+                    <img src="https://i.ibb.co/gLcFcX3K/file-00000000f6547208a99ca73a211f78e2.png" alt="Birthday Party">
+                </div>
+                <div class="polaroid img-right">
+                    <img src="https://i.ibb.co/rKmSYTLP/file-00000000b310722f8bc51c501023d523.png" alt="Cultural Event">
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="scroll-indicator">
+            <span class="scroll-text">Scroll down</span>
+            <div class="scroll-line"></div>
+        </div>
+    </main>
+
+    <section id="services" class="gallery-services-section">
+        <div class="gallery-header">
+            <span class="sub-heading">SERVICES & PRICING</span>
+            <h2 class="main-heading">Our Visual Stories</h2>
+            <p class="gallery-desc">Swipe left or right to explore our packages, or select a category below.</p>
+        </div>
+
+        <div class="filter-pills">
+            <button class="pill active" data-filter="all">All Events</button>
+            <button class="pill" data-filter="Marriage">Marriage</button>
+            <button class="pill" data-filter="Birthday">Birthdays</button>
+            <button class="pill" data-filter="Cultural">Cultural</button>
+            <button class="pill" data-filter="Other">Other</button>
+        </div>
+
+        <div class="carousel-container swipe-enabled" id="carouselContainer">
+            <div class="carousel-track" id="serviceCarousel">
+                
+                <div class="carousel-item active" data-category="Marriage">
+                    <img src="https://i.ibb.co/sJ2jFWpS/file-00000000a00c722fbcb6539cd9d66435.png" alt="Marriage Photography">
+                    <div class="item-overlay">
+                        <h3>Wedding & Marriage</h3>
+                        <p class="price-text">Premium Traditional Coverage</p>
+                        <a href="booking.html?category=Marriage" class="carousel-book-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="carousel-item next" data-category="Birthday">
+                    <img src="https://i.ibb.co/gLcFcX3K/file-00000000f6547208a99ca73a211f78e2.png" alt="Birthday Photography">
+                    <div class="item-overlay">
+                        <h3>Birthday Events</h3>
+                        <p class="price-text">Vibrant & Fun Celebrations</p>
+                        <a href="booking.html?category=Birthday" class="carousel-book-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="carousel-item" data-category="Cultural">
+                    <img src="https://i.ibb.co/rKmSYTLP/file-00000000b310722f8bc51c501023d523.png" alt="Cultural Photography">
+                    <div class="item-overlay">
+                        <h3>Cultural Events</h3>
+                        <p class="price-text">Festivals & Ceremonies</p>
+                        <a href="booking.html?category=Cultural" class="carousel-book-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="carousel-item prev" data-category="Other">
+                    <img src="https://i.ibb.co/4w45CCqX/file-0000000069f4722f84f6fce6f676b360.png" alt="Outdoor & Video Shoots">
+                    <div class="item-overlay">
+                        <h3>Outdoor & Video Shoots</h3>
+                        <p class="price-text">Custom Visual Projects</p>
+                        <a href="booking.html?category=Other" class="carousel-book-btn">Book Now</a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <span class="sub-heading">GET IN TOUCH</span>
+                <h2 class="main-heading">Reach Out To Us</h2>
+                <p class="contact-desc">We would love to hear about your upcoming event. Drop by our studio or give us a call.</p>
+                
+                <div class="info-blocks">
+                    <div class="info-item">
+                        <strong>Phone:</strong>
+                        <p>9841728866</p>
+                        <a href="tel:9841728866" class="action-btn call-btn">Call Now</a>
+                    </div>
+                    <div class="info-item">
+                        <strong>Email:</strong>
+                        <p>ammandigitalstudio34@gmail.com</p>
+                        <a href="mailto:ammandigitalstudio34@gmail.com" class="text-link">Send an Email</a>
+                    </div>
+                    <div class="info-item">
+                        <strong>Address:</strong>
+                        <p>Shop No. 64, Near Vasanthi Hospital,<br>Razak Garden Main Road, Arumbakkam,<br>Chennai-600106, Tamil Nadu</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-map">
+                <div class="map-wrapper">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=13.0729167,80.2156667&hl=es;z=14&amp;output=embed" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <a href="https://goo.gl/maps/aTVrxBmtsnFiU5LR9" target="_blank" rel="noopener noreferrer" class="action-btn map-btn">Get Directions</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>© 2026 Amman Digital Studio. All Rights Reserved.</p>
+    </footer>
+
+    <div id="adminAuthModal" class="modal-backdrop">
+        <div class="modal-window">
+            <button class="close-modal" id="closeModalBtn" aria-label="Close Modal">×</button>
+            
+            <div class="admin-state-box">
+                <img src="https://i.ibb.co/F4Pb3zgB/Picsart-26-05-22-11-34-54-648.png" alt="Logo" class="modal-logo">
+                <h2 class="admin-title">Admin Access</h2>
+                <p class="admin-subtitle">Enter master password to securely access the Firebase dashboard.</p>
+                <div class="password-input-group">
+                    <input type="password" id="masterPassword" placeholder="Enter password...">
+                </div>
+                <p id="adminError" class="error-text"></p>
+                <button id="adminSubmitBtn" class="admin-submit">Secure Login</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
